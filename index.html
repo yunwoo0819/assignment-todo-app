@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과제 To-do - 대학생 과제 관리 시스템</title>
+  <!-- Google Fonts: Outfit & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. 인증 화면 (로그인/회원가입) ==================== -->
+  <section id="auth-section" class="auth-section">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <h1>과제 To-do</h1>
+        </div>
+        <p class="subtitle">대학 생활의 모든 과제를 체계적으로 관리하세요</p>
+      </div>
+
+      <!-- 탭 스위처 -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">로그인</button>
+        <button type="button" class="auth-tab" data-tab="signup">회원가입</button>
+      </div>
+
+      <!-- 로그인 폼 -->
+      <form id="login-form" class="auth-form active">
+        <div class="input-group">
+          <label for="login-username">아이디</label>
+          <input type="text" id="login-username" placeholder="아이디를 입력하세요" required>
+        </div>
+        <div class="input-group">
+          <label for="login-password">비밀번호</label>
+          <input type="password" id="login-password" placeholder="비밀번호를 입력하세요" required>
+        </div>
+        <div class="auth-error-msg" id="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">로그인</button>
+      </form>
+
+      <!-- 회원가입 폼 -->
+      <form id="signup-form" class="auth-form">
+        <div class="input-group">
+          <label for="signup-name">이름</label>
+          <input type="text" id="signup-name" placeholder="이름을 입력하세요" required>
+        </div>
+        <div class="input-group">
+          <label for="signup-username">아이디</label>
+          <input type="text" id="signup-username" placeholder="사용할 아이디를 입력하세요" required>
+        </div>
+        <div class="input-group">
+          <label for="signup-password">비밀번호</label>
+          <input type="password" id="signup-password" placeholder="비밀번호를 입력하세요" required>
+        </div>
+        <div class="input-group">
+          <label for="signup-confirm-password">비밀번호 확인</label>
+          <input type="password" id="signup-confirm-password" placeholder="비밀번호를 한 번 더 입력하세요" required>
+        </div>
+        <div class="auth-error-msg" id="signup-error"></div>
+        <button type="submit" class="btn btn-success btn-block">가입하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 과제 관리 앱 화면 (로그인 후 노출) ==================== -->
+  <section id="app-section" class="app-section hidden">
+    <!-- 네비게이션 헤더 -->
+    <header class="app-header">
+      <div class="header-container">
+        <div class="logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="logo-text">과제 To-do</span>
+        </div>
+        
+        <div class="user-control">
+          <span class="user-greeting">
+            <strong id="user-display-name">홍길동</strong>님 환영합니다!
+          </span>
+          <button id="logout-btn" class="btn btn-outline-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            로그아웃
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="main-container">
+        
+        <!-- 대시보드 (통계) 요약 -->
+        <section class="dashboard">
+          <div class="stat-card">
+            <div class="stat-icon bg-primary-light">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--primary-color)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3>전체 과제</h3>
+              <p id="stat-total">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-warning-light">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--warning-color)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3>진행 중</h3>
+              <p id="stat-pending">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-success-light">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--success-color)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3>완료함</h3>
+              <p id="stat-completed">0</p>
+            </div>
+          </div>
+          <div class="stat-card urgent">
+            <div class="stat-icon bg-danger-light">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--danger-color)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3>마감 임박</h3>
+              <p id="stat-urgent">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 핵심 컨텐츠 구역 (입력 폼 & 과제 리스트) -->
+        <div class="app-layout">
+          
+          <!-- 좌측: 과제 등록 폼 -->
+          <aside class="form-container">
+            <div class="panel-header">
+              <h2>새로운 과제 등록</h2>
+              <p class="panel-desc">과제 정보를 입력하고 스케줄에 추가하세요</p>
+            </div>
+            
+            <form id="assignment-form">
+              <!-- 에러 경고 영역 -->
+              <div id="form-alert" class="form-alert hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span id="form-alert-text">과제 제목을 입력해 주세요.</span>
+              </div>
+
+              <div class="input-group">
+                <label for="task-title">과제 제목 <span class="required">*</span></label>
+                <input type="text" id="task-title" placeholder="예: 중간대체 개인 보고서 제출" required>
+              </div>
+
+              <div class="input-group">
+                <label for="task-subject">과목명</label>
+                <input type="text" id="task-subject" placeholder="예: 소프트웨어공학">
+              </div>
+
+              <div class="input-group">
+                <label for="task-deadline">마감일 <span class="required">*</span></label>
+                <input type="date" id="task-deadline" required>
+              </div>
+
+              <div class="input-group">
+                <label for="task-memo">메모</label>
+                <textarea id="task-memo" rows="4" placeholder="과제 세부 지침 및 참고자료 링크 등 자유롭게 기입하세요"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                과목 과제 추가하기
+              </button>
+            </form>
+          </aside>
+
+          <!-- 우측: 과제 목록 및 필터 -->
+          <section class="list-container">
+            <!-- 필터 & 정렬 컨트롤러 -->
+            <div class="list-controls">
+              <!-- 상태 필터 탭 -->
+              <div class="filter-tabs">
+                <button type="button" class="filter-btn active" data-filter="all">전체</button>
+                <button type="button" class="filter-btn" data-filter="pending">진행 중</button>
+                <button type="button" class="filter-btn" data-filter="completed">완료함</button>
+              </div>
+
+              <!-- 정렬 옵션 -->
+              <div class="sort-selector">
+                <label for="sort-select">정렬 기준</label>
+                <select id="sort-select">
+                  <option value="deadline">마감일 가까운 순</option>
+                  <option value="created">최근 등록 순</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 과제 카드 그리드 -->
+            <div id="assignment-list" class="assignment-grid">
+              <!-- JS 동적 주입 -->
+            </div>
+
+            <!-- 빈 상태 표시 (Empty State) -->
+            <div id="empty-state" class="empty-state hidden">
+              <div class="empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+              <h3>등록된 과제가 없습니다</h3>
+              <p>새로운 과제를 등록하고 마감일을 준수해 보세요!</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Script Loader -->
+  <script src="script.js"></script>
+</body>
+</html>
